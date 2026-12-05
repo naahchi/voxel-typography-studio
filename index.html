@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101116">
+  <title>Voxel Type Studio</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">V</span><div><strong>VOXEL TYPE</strong><small>3D TYPOGRAPHY STUDIO · V4</small></div></div>
+    <div class="top-actions">
+      <span class="status"><i></i> Browser rendering</span>
+      <button id="resetBtn" class="button ghost">Reset</button>
+      <button id="pngBtn" class="button primary">Export PNG</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="panel">
+      <div class="panel-heading"><div><span class="eyebrow">CREATE</span><h1>Your 3D text</h1></div><span class="step">01</span></div>
+
+      <label for="frontText">FRONT TEXT</label>
+      <input id="frontText" maxlength="12" value="DESIGN" autocomplete="off">
+      <label for="sideText">SIDE TEXT</label>
+      <input id="sideText" maxlength="12" value="DEPLOY" autocomplete="off">
+
+      <div class="field-row">
+        <div class="field"><label for="blockSize">BLOCK SIZE <b id="blockSizeVal">0.18</b></label><input id="blockSize" type="range" min="0.10" max="0.30" step="0.01" value="0.18"></div>
+        <div class="field"><label for="depth">DEPTH <b id="depthVal">1.2</b></label><input id="depth" type="range" min="0.3" max="2.5" step="0.1" value="1.2"></div>
+      </div>
+
+      <label for="color">BLOCK COLOR</label>
+      <div class="color-row">
+        <input id="color" type="color" value="#d7193f">
+        <div class="swatches">
+          <button class="swatch active" data-color="#d7193f" style="--swatch:#d7193f" aria-label="Red"></button>
+          <button class="swatch" data-color="#2563eb" style="--swatch:#2563eb" aria-label="Blue"></button>
+          <button class="swatch" data-color="#171717" style="--swatch:#171717" aria-label="Black"></button>
+          <button class="swatch" data-color="#e59b22" style="--swatch:#e59b22" aria-label="Gold"></button>
+          <button class="swatch" data-color="#15966b" style="--swatch:#15966b" aria-label="Green"></button>
+        </div>
+      </div>
+
+      <label for="bgColor">BACKGROUND</label>
+      <div class="color-row">
+        <input id="bgColor" type="color" value="#f4f3f0">
+        <span class="hint">Choose a canvas background</span>
+      </div>
+
+      <div class="divider"></div>
+      <div class="panel-heading compact"><div><span class="eyebrow">VIEW</span><h2>View mode</h2></div></div>
+      <p class="tip">Front and Back show one design at a time. Switch views for a short 3D flip transition.</p>
+      <div class="view-tabs" role="group" aria-label="Camera view">
+        <button data-view="front">Front</button>
+        <button data-view="three" class="selected">3D View</button>
+        <button data-view="back">Back</button>
+      </div>
+      <div class="toggle-row"><div><strong>Auto rotate</strong><small>Slowly rotate the design</small></div><label class="switch"><input id="autoRotate" type="checkbox"><span></span></label></div>
+      <div class="toggle-row"><div><strong>Show ground</strong><small>Soft studio shadow</small></div><label class="switch"><input id="showGround" type="checkbox" checked><span></span></label></div>
+      <button id="buildBtn" class="button build">BUILD DESIGN <span>↗</span></button>
+      <p class="tip">Tip: Drag to rotate · Pinch or scroll to zoom · Two fingers to pan</p>
+    </aside>
+
+    <section class="workspace">
+      <div class="workspace-top"><div><span class="eyebrow">LIVE CANVAS</span><strong>Preview</strong></div><div class="canvas-actions"><button id="zoomOut" class="icon-button" aria-label="Zoom out">−</button><button id="zoomIn" class="icon-button" aria-label="Zoom in">+</button><button id="fitBtn" class="icon-button fit">Fit</button></div></div>
+      <div id="canvasWrap" class="canvas-wrap">
+        <div id="loading" class="loading"><span class="loader"></span><span>Building voxel geometry…</span></div>
+        <div class="canvas-hint">DRAG TO ROTATE · FRONT / BACK FLIP</div>
+      </div>
+      <div class="workspace-bottom"><span><i class="live-dot"></i> REAL-TIME PREVIEW</span><span id="objectInfo">Preparing scene…</span></div>
+    </section>
+  </main>
+  <footer>VOXEL TYPE STUDIO V4 <span>Made for desktop & mobile browsers</span></footer>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
